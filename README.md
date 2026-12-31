@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Plover
 
-## Getting Started
+Plover is a frontend-only care services app built with Next.js App Router, TypeScript, Tailwind CSS, React Hook Form, and Zod.
 
-First, run the development server:
+## Setup
+
+1. Install Node.js.
+2. Open this project in a terminal.
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` redirects to `/login`
+- `/login` contains the login form
+- `/register` contains the account registration form
 
-## Learn More
+## Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 3-Minute Video Script
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Hello. This is Plover, a care services frontend.
 
-## Deploy on Vercel
+The project uses the Next.js App Router and has no backend calls. The main folder structure is simple. The `app` folder contains the pages and global layout. The `components` folder contains reusable interface parts: the auth shell, input, button, and SVG icons. The `lib` folder contains the Zod validation schemas.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The shared layout is in `app/layout.tsx`. It sets the Plover title and loads the Atkinson Hyperlegible font. The global stylesheet keeps the application in a light theme. The root page redirects to the login page.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The login and register pages use the same shell. The shell has a white header, Plover logo, return link, pale mint background, and a white rounded card. This gives both pages a consistent design.
+
+The reusable input component shows a label, icon, error message, and password visibility control. The button component provides the full-width amber pill style with an arrow.
+
+Both forms use React Hook Form and Zod Resolver. React Hook Form stores the form values and submission state. Zod checks the submitted values. For register, the full name needs three characters. The mobile number must use a Nepali 97 or 98 number, with optional country code. The password needs eight characters, uppercase letter, number, and special character.
+
+Login requires a Nepali mobile number and a password. Invalid fields show errors below the input. A valid submission shows the exact alert, "Ready to send to backend". There is no backend request.
